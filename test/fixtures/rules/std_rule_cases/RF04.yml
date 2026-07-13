@@ -173,8 +173,13 @@ test_pass_keyword_not_reserved_by_aws_athena:
 
 test_fail_keyword_reserved_by_aws_athena:
   # `select` remains a genuine AWS Athena reserved word, so RF04 should
-  # still fire for it (quoted, since it can't parse unquoted).
+  # still fire for it (quoted, since it can't parse unquoted). Quoted
+  # identifiers are only checked with quoted_identifiers_policy: aliases
+  # (the default is "none").
   fail_str: SELECT 1 AS "select"
   configs:
+    rules:
+      references.keywords:
+        quoted_identifiers_policy: aliases
     core:
       dialect: athena
