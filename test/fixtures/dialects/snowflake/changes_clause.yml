@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: e973f7208e2679907c15c9166fe4cdafba908d888bbc2e726172bda8bcc1a28d
+_hash: e6c59e84d60368c09d7eb1117aa38128514041d8c5d8c23a337bdfc9ba161d5a
 file:
 - statement:
     select_statement:
@@ -38,7 +38,7 @@ file:
                   quoted_literal: "'Fri, 01 May 2015 16:20:00 -0700'"
                   casting_operator: '::'
                   data_type:
-                    keyword: timestamp
+                    data_type_identifier: timestamp
               end_bracket: )
 - statement_terminator: ;
 - statement:
@@ -109,7 +109,7 @@ file:
                   quoted_literal: "'Fri, 01 May 2015 16:20:00 -0700'"
                   casting_operator: '::'
                   data_type:
-                    keyword: timestamp
+                    data_type_identifier: timestamp
               end_bracket: )
           - keyword: end
           - bracketed:
@@ -121,7 +121,7 @@ file:
                   quoted_literal: "'Fri, 05 May 2015 16:20:00 -0700'"
                   casting_operator: '::'
                   data_type:
-                    keyword: timestamp
+                    data_type_identifier: timestamp
               end_bracket: )
 - statement_terminator: ;
 - statement:

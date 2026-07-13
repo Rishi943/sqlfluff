@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 817c71c35394d857f535d0605e556e64bc82e28c33f5edfe3262a640c54dfeca
+_hash: aa96ecbe1498a21d3eebda941fc0cfbbc975a8b608c10520a7afc63f2574b2b7
 file:
   statement:
     create_table_statement:
@@ -16,7 +16,7 @@ file:
       - column_definition:
           naked_identifier: timestamp_col
           data_type:
-            keyword: TIMESTAMP
+            data_type_identifier: TIMESTAMP
       - comma: ','
       - column_definition:
           naked_identifier: date_col

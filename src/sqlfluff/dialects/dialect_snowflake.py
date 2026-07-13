@@ -870,6 +870,23 @@ snowflake_dialect.replace(
         ),
     ),
     CollateGrammar=Sequence("COLLATE", Ref("CollationReferenceSegment")),
+    # Snowflake parses a bare `TIME`/`TIMESTAMP` (i.e. without a
+    # `WITH[OUT] TIME ZONE` suffix or bracketed precision arguments) as a
+    # `data_type_identifier`, consistent with other Snowflake data types
+    # (e.g. `DATE`). The ANSI default instead always matches these via this
+    # grammar (producing a bare `keyword` segment), so require one of the
+    # two optional groups to keep that behaviour only for the qualified
+    # forms. https://github.com/sqlfluff/sqlfluff/issues/3854
+    TimeWithTZGrammar=Sequence(
+        OneOf("TIME", "TIMESTAMP"),
+        OneOf(
+            Sequence(
+                Ref("BracketedArguments"),
+                Sequence(OneOf("WITH", "WITHOUT"), "TIME", "ZONE", optional=True),
+            ),
+            Sequence(OneOf("WITH", "WITHOUT"), "TIME", "ZONE"),
+        ),
+    ),
     DatatypeIdentifierSegment=SegmentGenerator(
         lambda dialect: MultiStringParser(
             [

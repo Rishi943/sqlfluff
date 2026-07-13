@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: c2f4489a191a4d02801453e2ddbe2e9ca05b1dcc6fc4efc6c3abfb4fef3ac770
+_hash: e32cbc18bb2cb4dcd235721612a3e4fcca415a37bd4d10ed641139328badfe14
 file:
 - statement:
     select_statement:
@@ -60,7 +60,7 @@ file:
                     quoted_literal: "'2024-06-05 12:30:00'"
                     casting_operator: '::'
                     data_type:
-                      keyword: TIMESTAMP
+                      data_type_identifier: TIMESTAMP
                 end_bracket: )
 - statement_terminator: ;
 - statement:

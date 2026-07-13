@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 4cfacc5f961f683b2ce39ebb46725ef077de9a28e53e748eb50e7589daae3ab8
+_hash: 62e5ec09322f7f7b3982ca5fbd3c0cb5af0412d4b8dcd8c6d710c0672a75eae8
 file:
 - statement:
     create_external_table_statement:
@@ -112,7 +112,7 @@ file:
       - comma: ','
       - naked_identifier: starttime
       - data_type:
-          keyword: timestamp
+          data_type_identifier: timestamp
       - keyword: as
       - expression:
           function:
@@ -133,12 +133,12 @@ file:
                       data_type_identifier: varchar
                 keyword: as
                 data_type:
-                  keyword: timestamp
+                  data_type_identifier: timestamp
                 end_bracket: )
       - comma: ','
       - naked_identifier: stoptime
       - data_type:
-          keyword: timestamp
+          data_type_identifier: timestamp
       - keyword: as
       - expression:
           function:
@@ -159,7 +159,7 @@ file:
                       data_type_identifier: varchar
                 keyword: as
                 data_type:
-                  keyword: timestamp
+                  data_type_identifier: timestamp
                 end_bracket: )
       - comma: ','
       - naked_identifier: start_station_id
