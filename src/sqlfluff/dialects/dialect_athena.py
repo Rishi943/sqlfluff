@@ -53,6 +53,53 @@ on Amazon Web Services (AWS).""",
 athena_dialect.sets("unreserved_keywords").update(athena_unreserved_keywords)
 athena_dialect.sets("reserved_keywords").update(athena_reserved_keywords)
 
+# ANSI registers a broad set of generic keywords (e.g. for syntax Athena
+# doesn't support, like `GRANT ... ON DOMAIN ...`, or Oracle/Snowflake-isms
+# like ISOLATION LEVEL) that AWS Athena does not document as reserved:
+# https://docs.aws.amazon.com/athena/latest/ug/reserved-words.html
+# Drop them so they aren't flagged by rules like RF04 (Keywords should not
+# be used as identifiers) when used as ordinary column/alias names.
+athena_dialect.sets("unreserved_keywords").difference_update(
+    [
+        "ABORT",
+        "ANALYZE",
+        "CLUSTER",
+        "COMPUTE",
+        "CONTINUE",
+        "DATETIME",
+        "DAY",
+        "DISABLE",
+        "DOMAIN",
+        "ENABLE",
+        "EXCLUSIVE",
+        "HOUR",
+        "ISOLATION",
+        "KEY_TYPE",
+        "LEVEL",
+        "LOAD",
+        "LOCK",
+        "LOCKS",
+        "LONG",
+        "MINUTE",
+        "MONTH",
+        "OFFLINE",
+        "OWNER",
+        "PURGE",
+        "RELOAD",
+        "REPLICATION",
+        "ROLES",
+        "SECOND",
+        "SSL",
+        "STATISTICS",
+        "TRANSACTIONS",
+        "UNDO",
+        "UNLOCK",
+        "VALIDATE",
+        "WHILE",
+        "YEAR",
+    ]
+)
+
 athena_dialect.insert_lexer_matchers(
     # Array Operations: https://prestodb.io/docs/0.217/functions/array.html
     [

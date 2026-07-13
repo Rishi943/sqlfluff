@@ -604,7 +604,7 @@ test_fail_quoted_column_postgres_case_insensitive:
         case_sensitive: false
 
 test_pass_prefer_quoted_keywords_athena:
-  pass_str: SELECT 1 AS "metadata"
+  pass_str: SELECT 1 AS "location"
   configs:
     rules:
       references.quoting:
@@ -613,7 +613,7 @@ test_pass_prefer_quoted_keywords_athena:
       dialect: athena
 
 test_fail_prefer_quoted_keywords_athena:
-  fail_str: SELECT 1 AS metadata
+  fail_str: SELECT 1 AS location
   configs:
     rules:
       references.quoting:

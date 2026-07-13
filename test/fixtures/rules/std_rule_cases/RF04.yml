@@ -156,3 +156,25 @@ test_fail_keyword_as_column_name_postgres:
   configs:
     core:
       dialect: postgres
+
+test_pass_keyword_not_reserved_by_aws_athena:
+  # https://github.com/sqlfluff/sqlfluff/issues/3968
+  # `hour` and `domain` are not in AWS Athena's reserved word lists
+  # (https://docs.aws.amazon.com/athena/latest/ug/reserved-words.html), so
+  # they should be usable as identifiers without triggering RF04.
+  pass_str: |
+    select
+        tm as hour,
+        url as domain
+    from sc.tab
+  configs:
+    core:
+      dialect: athena
+
+test_fail_keyword_reserved_by_aws_athena:
+  # `select` remains a genuine AWS Athena reserved word, so RF04 should
+  # still fire for it (quoted, since it can't parse unquoted).
+  fail_str: SELECT 1 AS "select"
+  configs:
+    core:
+      dialect: athena
